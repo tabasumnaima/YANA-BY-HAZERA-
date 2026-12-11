@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - YANA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-50 font-serif">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow px-6 py-4 flex justify-between items-center">
+        <h1 class="text-2xl font-serif">YANA Admin Panel</h1>
+        <button onclick="logout()" class="text-red-500 hover:text-red-700 font-medium">Logout</button>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Add Product Form -->
+        <div class="bg-white p-6 rounded-lg shadow mb-8">
+            <h2 class="text-xl font-semibold mb-4">Add / Edit Product</h2>
+            <form id="productForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input type="hidden" id="productId">
+                <input type="text" id="productName" placeholder="Product Name" class="border p-2 rounded" required>
+                <input type="number" id="price" placeholder="Price (PKR)" class="border p-2 rounded" required>
+                <input type="text" id="category" placeholder="Category" class="border p-2 rounded" required>
+                <input type="text" id="image" placeholder="Image Filename (e.g., stone-1.webp)"
+                    class="border p-2 rounded" required>
+                <textarea id="description" placeholder="Description"
+                    class="border p-2 rounded md:col-span-2"></textarea>
+                <input type="text" id="material" placeholder="Material Info" class="border p-2 rounded">
+                <input type="text" id="careInstructions" placeholder="Care Instructions" class="border p-2 rounded">
+
+                <div class="md:col-span-2 flex gap-4">
+                    <button type="submit" class="bg-black text-white px-6 py-2 rounded hover:bg-gray-800"
+                        id="submitBtn">Add Product</button>
+                    <button type="button" onclick="resetForm()"
+                        class="bg-gray-300 text-black px-6 py-2 rounded hover:bg-gray-400 hidden" id="cancelBtn">Cancel
+                        Edit</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Product List -->
+        <div class="bg-white p-6 rounded-lg shadow">
+            <h2 class="text-xl font-semibold mb-4">Current Products</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-100">
+                            <th class="p-3 border-b">Image</th>
+                            <th class="p-3 border-b">Name</th>
+                            <th class="p-3 border-b">Category</th>
+                            <th class="p-3 border-b">Price</th>
+                            <th class="p-3 border-b">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTableBody">
+                        <!-- Products will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api/products';
+        let products = [];
+
+        // Check Auth
+        if (!localStorage.getItem('adminUser')) {
+            window.location.href = 'admin-login.html';
+        }
+
+        function logout() {
+            localStorage.removeItem('adminUser');
+            window.location.href = 'admin-login.html';
+        }
+
+        // Fetch Products
+        async function fetchProducts() {
+            try {
+                const res = await fetch(API_URL);
+                products = await res.json();
+                renderTable();
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Render Table
+        function renderTable() {
+            const tbody = document.getElementById('productTableBody');
+            tbody.innerHTML = '';
+            products.forEach(product => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="p-3 border-b"><img src="${product.image}" class="w-12 h-12 object-cover rounded"></td>
+                    <td class="p-3 border-b font-medium">${product.productName}</td>
+                    <td class="p-3 border-b text-gray-600">${product.category}</td>
+                    <td class="p-3 border-b">Rs. ${product.price}</td>
+                    <td class="p-3 border-b">
+                        <button onclick="editProduct('${product._id}')" class="text-blue-600 hover:text-blue-800 mr-3"><i class="fas fa-edit"></i></button>
+                        <button onclick="deleteProduct('${product._id}')" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Add / Update Product
+        document.getElementById('productForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('productId').value;
+            const productData = {
+                productName: document.getElementById('productName').value,
+                price: document.getElementById('price').value,
+                category: document.getElementById('category').value,
+                image: document.getElementById('image').value,
+                description: document.getElementById('description').value,
+                material: document.getElementById('material').value,
+                careInstructions: document.getElementById('careInstructions').value
+            };
+
+            try {
+                const method = id ? 'PUT' : 'POST';
+                const url = id ? `${API_URL}/${id}` : API_URL;
+
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(productData)
+                });
+
+                const data = await res.json(); // Parse JSON response
+
+                if (res.ok) {
+                    alert('Product Saved Successfully!');
+                    resetForm();
+                    fetchProducts();
+                } else {
+                    console.error('Save Error:', data);
+                    alert(`Error saving product: ${data.message || 'Unknown error'}`);
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+        // Edit Product
+        function editProduct(id) {
+            const product = products.find(p => p._id === id);
+            if (product) {
+                document.getElementById('productId').value = product._id;
+                document.getElementById('productName').value = product.productName;
+                document.getElementById('price').value = product.price;
+                document.getElementById('category').value = product.category;
+                document.getElementById('image').value = product.image;
+                document.getElementById('description').value = product.description || '';
+                document.getElementById('material').value = product.material || '';
+                document.getElementById('careInstructions').value = product.careInstructions || '';
+
+                document.getElementById('submitBtn').innerText = 'Update Product';
+                document.getElementById('cancelBtn').classList.remove('hidden');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Delete Product
+        async function deleteProduct(id) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                try {
+                    await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+                    fetchProducts();
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('productForm').reset();
+            document.getElementById('productId').value = '';
+            document.getElementById('submitBtn').innerText = 'Add Product';
+            document.getElementById('cancelBtn').classList.add('hidden');
+        }
+
+        // Initialize
+        fetchProducts();
+    </script>
+
+
+
+<script>
+    // Currency Data
+    const currencyRates = {
+        'PKR': 1, 'USD': 0.0036, 'EUR': 0.0033, 'GBP': 0.0028, 'INR': 0.30, 'AED': 0.013,
+        'SAR': 0.013, 'CAD': 0.0048, 'AUD': 0.0054, 'JPY': 0.53, 'CNY': 0.026,
+        'TRY': 0.11, 'NGN': 5.50, 'AFN': 0.25, 'ALL': 0.33, 'DZD': 0.48, 'AOA': 3.00,
+        'ARS': 4.50, 'AMD': 1.40, 'AZN': 0.006, 'BHD': 0.0013, 'BDT': 0.39, 'BBD': 0.007,
+        'BYN': 0.011, 'BZD': 0.007, 'XOF': 2.15, 'BTN': 0.30, 'BOB': 0.025, 'BAM': 0.006,
+        'BWP': 0.048, 'BRL': 0.018, 'BND': 0.0048, 'BGN': 0.0065, 'BIF': 10.2, 'KHR': 14.7,
+        'XAF': 2.15, 'CVE': 0.37, 'CLP': 3.3, 'COP': 14.0, 'KMF': 1.6, 'CRC': 1.8,
+        'HRK': 0.025, 'CUP': 0.086, 'CZK': 0.08, 'DKK': 0.025, 'DJF': 0.64, 'DOP': 0.20,
+        'EGP': 0.17, 'ETB': 0.40, 'FJD': 0.008, 'GMD': 0.24, 'GEL': 0.0097, 'GHS': 0.045,
+        'GTQ': 0.028, 'GNF': 30.0, 'GYD': 0.75, 'HTG': 0.47, 'HNL': 0.088, 'HKD': 0.028,
+        'HUF': 1.3, 'ISK': 0.49, 'IDR': 55.0, 'IRR': 150.0, 'IQD': 4.7, 'ILS': 0.013,
+        'JMD': 0.55, 'JOD': 0.0025, 'KZT': 1.6, 'KES': 0.46, 'KWD': 0.0011, 'KGS': 0.32,
+        'LAK': 75.0, 'LBP': 320.0, 'LSL': 0.066, 'LRD': 0.68, 'LYD': 0.017, 'MOP': 0.029,
+        'MKD': 0.20, 'MGA': 16.0, 'MWK': 6.0, 'MYR': 0.017, 'MVR': 0.055, 'MRU': 0.14,
+        'MUR': 0.16, 'MXN': 0.06, 'MDL': 0.063, 'MNT': 12.0, 'MAD': 0.036, 'MZN': 0.23,
+        'MMK': 7.5, 'NAD': 0.066, 'NPR': 0.48, 'NIO': 0.13, 'NOK': 0.038, 'OMR': 0.0014,
+        'PAB': 0.0036, 'PGK': 0.013, 'PYG': 26.0, 'PEN': 0.013, 'PHP': 0.20, 'PLN': 0.014,
+        'QAR': 0.013, 'RON': 0.016, 'RUB': 0.33, 'RWF': 4.5, 'WST': 0.0097, 'STD': 80.0,
+        'RSD': 0.39, 'SCR': 0.048, 'SLL': 75.0, 'SGD': 0.0048, 'SOS': 2.0, 'ZAR': 0.066,
+        'KRW': 4.8, 'SSP': 4.5, 'LKR': 1.1, 'SDG': 2.1, 'SRD': 0.13, 'SZL': 0.066,
+        'SEK': 0.038, 'CHF': 0.0032, 'SYP': 45.0, 'TWD': 0.11, 'TJS': 0.039, 'TZS': 9.0,
+        'THB': 0.13, 'TOP': 0.0084, 'TTD': 0.024, 'TND': 0.011, 'TMT': 0.012, 'UGX': 13.5,
+        'UAH': 0.14, 'UYU': 0.14, 'UZS': 45.0, 'VUV': 0.43, 'VEF': 0.13, 'VND': 88.0,
+        'YER': 0.90, 'ZMW': 0.09, 'ZWL': 1.15
+    };
+
+    const currencySymbols = {
+        'PKR': 'Rs', 'USD': '$', 'EUR': '€', 'GBP': '£', 'INR': '₹', 'AED': 'AED',
+        'SAR': 'SAR', 'CAD': 'C$', 'AUD': 'A$', 'JPY': '¥', 'CNY': '¥', 'TRY': '₺',
+        'NGN': '₦', 'AFN': '؋', 'ALL': 'L', 'DZD': 'د.ج', 'AOA': 'Kz', 'ARS': '$',
+        'AMD': '֏', 'AZN': '₼', 'BHD': '.د.ب', 'BDT': '৳', 'BBD': '$', 'BYN': 'Br',
+        'BZD': 'BZ$', 'XOF': 'CFA', 'BTN': 'Nu.', 'BOB': 'Bs.', 'BAM': 'KM', 'BWP': 'P',
+        'BRL': 'R$', 'BND': '$', 'BGN': 'лв', 'BIF': 'FBu', 'KHR': 'ឣ', 'XAF': 'FCFA',
+        'CVE': '$', 'CLP': '$', 'COP': '$', 'KMF': 'CF', 'CRC': '₡', 'HRK': 'kn',
+        'CUP': '₱', 'CZK': 'Kč', 'DKK': 'kr', 'DJF': 'Fdj', 'DOP': 'RD$', 'EGP': '£',
+        'ETB': 'Br', 'FJD': '$', 'GMD': 'D', 'GEL': '₾', 'GHS': 'GH₵', 'GTQ': 'Q',
+        'GNF': 'FG', 'GYD': '$', 'HTG': 'G', 'HNL': 'L', 'HKD': '$', 'HUF': 'Ft',
+        'ISK': 'kr', 'IDR': 'Rp', 'IRR': '﷼', 'IQD': 'ع.d', 'ILS': '₪', 'JMD': 'J$',
+        'JOD': 'JD', 'KZT': 'лв', 'KES': 'KSh', 'KWD': 'KD', 'KGS': 'с', 'LAK': '₭',
+        'LBP': '£', 'LSL': 'L', 'LRD': '$', 'LYD': 'LD', 'MOP': 'MOP$', 'MKD': 'ден',
+        'MGA': 'Ar', 'MWK': 'MK', 'MYR': 'RM', 'MVR': 'Rf', 'MRU': 'UM', 'MUR': '₨',
+        'MXN': '$', 'MDL': 'L', 'MNT': '₮', 'MAD': 'MAD', 'MZN': 'MT', 'MMK': 'K',
+        'NAD': '$', 'NPR': '₨', 'NIO': 'C$', 'NOK': 'kr', 'OMR': 'OMR', 'PAB': 'B/.',
+        'PGK': 'K', 'PYG': '₲', 'PEN': 'S/', 'PHP': '₱', 'PLN': 'zł', 'QAR': 'QR',
+        'RON': 'lei', 'RUB': '₽', 'RWF': 'FRw', 'WST': 'T', 'STD': 'Db', 'RSD': 'дин.',
+        'SCR': '₨', 'SLL': 'Le', 'SGD': '$', 'SOS': 'Sh', 'ZAR': 'R', 'KRW': '₩',
+        'SSP': '£', 'LKR': 'Rs', 'SDG': '£', 'SRD': '$', 'SZL': 'L', 'SEK': 'kr',
+        'CHF': 'CHF', 'SYP': '£', 'TWD': 'NT$', 'TJS': 'SM', 'TZS': 'TSh', 'THB': '฿',
+        'TOP': 'T$', 'TTD': 'TT$', 'TND': 'د.ت', 'TMT': 'm', 'UGX': 'USh', 'UAH': '₴',
+        'UYU': '$U', 'UZS': 'лв', 'VUV': 'VT', 'VEF': 'Bs', 'VND': '₫', 'YER': '﷼',
+        'ZMW': 'ZK', 'ZWL': '$'
+    };
+
+    let currentCurrency = 'PKR';
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Find currency list
+        const currencyList = document.getElementById('currency-list');
+        if (currencyList) {
+             const items = currencyList.querySelectorAll('label');
+             items.forEach(item => {
+                item.addEventListener('click', function() {
+                    const currencySpan = this.querySelector('span:last-child');
+                    const countrySpan = this.querySelector('span:first-child');
+                    
+                    if (currencySpan) {
+                        const fullText = currencySpan.innerText.trim();
+                        let code = fullText.split(' ')[0];
+                        if (code === 'PKR') code = 'PKR'; 
+
+                        currentCurrency = code;
+                        
+                        // Update main dropdown label
+                        const selectedLabel = document.getElementById('selected-country');
+                        if (selectedLabel && countrySpan) {
+                            selectedLabel.innerText = `${countrySpan.innerText} | ${fullText}`;
+                        }
+
+                        // Close the dropdown
+                        const toggleCheckbox = document.getElementById('toggle');
+                        if (toggleCheckbox) toggleCheckbox.checked = false;
+
+                        // Call renderProducts if it exists (for products pages)
+                        if (typeof applyFiltersAndSort === 'function') {
+                            applyFiltersAndSort();
+                        } else if (typeof loadProducts === 'function') {
+                             // For index.html which might not have applyFiltersAndSort but has loadProducts
+                             // But loadProducts fetches again. simpler to reload or just update if we can.
+                             // Implementing a simple re-render for index.html would be ideal.
+                             loadProducts(); 
+                        }
+                    }
+                });
+             });
+        }
+    });
+</script>
+</body>
+
+</html>

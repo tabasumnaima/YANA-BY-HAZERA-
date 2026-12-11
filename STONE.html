@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STONE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <style>
+    /* ✅ CSS-only image switcher */
+    #img1:checked ~ .main-image .image1,
+    #img2:checked ~ .main-image .image2,
+    #img3:checked ~ .main-image .image3,
+    #img4:checked ~ .main-image .image4,
+    #img5:checked ~ .main-image .image5 {
+      display: block;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800 font-serif">
+
+  <div class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-2 gap-20">
+
+    <!-- LEFT SIDE (Image Gallery) -->
+    <div class="relative">
+      <!-- Hidden Radio Buttons -->
+      <input type="radio" name="gallery" id="img1" class="hidden" checked>
+      <input type="radio" name="gallery" id="img2" class="hidden">
+      <input type="radio" name="gallery" id="img3" class="hidden">
+      <input type="radio" name="gallery" id="img4" class="hidden">
+      <input type="radio" name="gallery" id="img5" class="hidden">
+
+      <!-- Main Image Display -->
+      <div class="aspect-[3/4] w-full rounded-lg overflow-hidden main-image shadow">
+        <img src="stone-1.webp" alt="Main" class="image1 hidden w-full h-full object-cover">
+        <img src="stone-2.webp" alt="Main" class="image2 hidden w-full h-full object-cover">
+        <img src="stone.webp" alt="Main" class="image3 hidden w-full h-full object-cover">
+        <!-- <img src="93e220eb-5bf5-43d1-87d2-8b2cef1e7e23.png" alt="Main" class="image4 hidden w-full h-full object-cover">
+        <img src="93e220eb-5bf5-43d1-87d2-8b2cef1e7e23.png" alt="Main" class="image5 hidden w-full h-full object-cover"> -->
+      </div>
+
+      <!-- Thumbnails -->
+      <div class="grid grid-cols-5 gap-2 mt-4">
+        <label for="img1" class="cursor-pointer border border-gray-300 hover:border-gray-500 rounded-md overflow-hidden">
+          <img src="stone-1.webp" class="w-full h-full object-cover">
+        </label>
+        <label for="img2" class="cursor-pointer border border-gray-300 hover:border-gray-500 rounded-md overflow-hidden">
+          <img src="stone-2.webp" class="w-full h-full object-cover">
+        </label>
+        <label for="img3" class="cursor-pointer border border-gray-300 hover:border-gray-500 rounded-md overflow-hidden">
+          <img src="stone.webp" class="w-full h-full object-cover">
+        </label>
+        <!-- <label for="img4" class="cursor-pointer border border-gray-300 hover:border-gray-500 rounded-md overflow-hidden">
+          <img src="93e220eb-5bf5-43d1-87d2-8b2cef1e7e23.png" class="w-full h-full object-cover">
+        </label>
+        <label for="img5" class="cursor-pointer border border-gray-300 hover:border-gray-500 rounded-md overflow-hidden">
+          <img src="93e220eb-5bf5-43d1-87d2-8b2cef1e7e23.png" class="w-full h-full object-cover">
+        </label> -->
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE (Details) -->
+    <div>
+      <!-- Product Title -->
+      <h1 class="text-3xl font-semibold tracking-tight mb-2">STONE</h1>
+      <p class="text-lg text-gray-700 mb-1">Rs. 5,500.00 PKR</p>
+      <p class="text-sm text-gray-500 mb-5">Taxes included. <span class="underline cursor-pointer">Shipping</span> calculated at checkout.</p>
+
+      <!-- Size Buttons -->
+      <p class="font-semibold mb-2">Size</p>
+      <div class="flex gap-3 mb-4">
+        <button class="px-5 py-2 rounded-full border border-gray-400 hover:bg-black hover:text-white transition">Classic</button>
+        <button class="px-5 py-2 rounded-full border border-gray-400 hover:bg-black hover:text-white transition">Mini</button>
+      </div>
+
+      <!-- In Stock -->
+      <p class="text-green-600 font-medium mb-4 flex items-center gap-2">
+        <span class="w-2 h-2 bg-green-500 rounded-full"></span> In Stock
+      </p>
+
+      <!-- Buttons -->
+      <button class="w-full bg-black text-white py-3 rounded-md mb-3 hover:bg-gray-900 transition">Add to cart</button>
+      <button class="w-full bg-[#5C3BFF] text-white py-3 rounded-md mb-2 hover:bg-[#472ed4] transition">Buy with Shop</button>
+
+      <p class="text-center text-gray-500 text-sm mb-6 cursor-pointer hover:underline">More payment options</p>
+
+      <!-- Description -->
+      <p class="text-gray-500 mb-5 text- leading-relaxed tracking-wide text-sm ">
+        Introducing Stone – a timeless, muted taupe with soft earthy undertones, perfect for creating a clean and effortless look. Its neutral tone makes it incredibly versatile, pairing beautifully with both light and dark outfits all year round. Made from our signature modal fabric, 
+        it’s lightweight, breathable, and drapes flawlessly for everyday wear.
+      </p>
+        <P class="text-gray-500 text-sm mb-5 text-sm">*INCLUDING HIJAB AND UNDERCAP</P>
+
+
+      <!-- Details -->
+      <details class="mb-3 border-t border-gray-200 pt-3">
+        <summary class="cursor-pointer">Material</summary>
+        <pre class="text-gray-500 leading-relaxed tracking-wide mt-2 font-serif text-sm">
+      Hijab: Premium modal with single stitch edge.
+
+      Undercap: Jersey cotton
+
+      <i> Please Note: We strive to ensure that the undercaps are an exact match in colour,
+        however some slight variations may occur due to the manufacturing process. Also,
+        we aim to precisely depict the colour of the hijabs but lighting can slightly impact
+        how the colours are perceived.</i>
+        </pre>
+      </details>
+
+      <details class="mb-3 border-t border-gray-200 pt-3">
+        <summary class="cursor-pointer">Care Instructions</summary>
+        <pre class="text-gray-500 mt-2 font-serif leading-relaxed tracking-wide text-sm ">
+    We recommend dry cleaning. Alternatively, hand wash in cold water and avoid
+    using harsh detergents or bleach. Air dry and steam to refresh the hijab.
+
+    <i>Please note: We do not hold responsibility for any damage issues that come from
+    regular wear and tear or incorrect washing of the products. Therefore, please
+    avoid using pins and follow the wash instructions.</i>
+        </pre>
+      </details>
+
+      <details class="mb-3 border-t border-gray-200 pt-3">
+        <summary class=" cursor-pointer">Size & Fit</summary>
+        <pre class="text-gray-500 text-sm leading-loose tracking-wide">
+      Classic: 180cm x 70cm / 70.8in x 27.5in
+
+      Mini: 165cm x 50cm / 65in x 19.7in
+
+      *please use reference image below as a guide
+        </pre>
+      </details>
+
+      <!-- Share Section -->
+      <div class="border-t border-gray-200 pt-4 mt-6">
+        <p class="font-semibold mb-2">Share</p>
+        <div class="flex gap-3 text-sm">
+          <a href="#" class="text-blue-600 hover:underline">Facebook</a>
+          <a href="#" class="text-sky-500 hover:underline">Twitter</a>
+          <a href="#" class="text-pink-600 hover:underline">Instagram</a>
+        </div>
+      </div>
+    </div>
+
+    
+
+  </div>
+  <div class="">
+      <img src="https://www.yanabyhazera.com/cdn/shop/files/Scarf_Sizes-01_2.jpg?v=1738293198&width=1070"
+       class="ml-[900px] w-[450px]">
+    </div>
+
+    <h1 class="text-3xl my-5 ml-6">Other you might like..</h1>
+
+    <!-- <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-6   "> -->
+    <div class="grid grid-cols-6 gap-6 p-8 m-[50px]">
+
+  <!-- card-1 -->
+  <!-- <div>
+    <div class="bg-[url('premium-model-1.webp')] hover:bg-[url('premium-model-afterhover-1.webp')] 
+     h-[335px] w-[215px] rounded-2xl bg-cover bg-center shadow-2xl transition-all duration-300 mx-auto"></div>
+
+    <div class="my-3 tracking-widest text-center">
+      <a href="#" class="hover:underline font-medium">VANTA BLACK</a><br>
+      <div class="mt-3">
+        <span class="text-gray-700">Rs.5,500.00 PKR</span>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- card-2 -->
+  <div>
+    <div class="bg-[url('premium-model-2.webp')]  hover:bg-[url('premium-model-afterhover-2.webp')] 
+     h-[335px] w-[215px] rounded-2xl bg-cover bg-center shadow-2xl transition-all duration-300 mx-auto"></div>
+      <div class="my-3 tracking-widest ">
+        <a href="UMBER BROWN" class="hover:underline ">UMBER BROWN</a><br>
+        <div class="mt-3">
+          <span>Rs.5,500.00 PKR</span>
+        </div>
+      </div>
+  </div>
+
+  <!-- card-3 -->
+  <div>
+    <div class="bg-[url('premium-model-3.webp')] hover:bg-[url('premium-model-afterhover-3.webp')] 
+    h-[335px] w-[215px] rounded-2xl bg-cover bg-center shadow-2xl transition-all duration-300 mx-auto"></div>
+      <div class="my-3 tracking-widest">
+        <a href="BRULEE BEIGE" class="hover:underline ">BRULEE BEIGE</a><br>
+        <div class="mt-3">
+          <span>Rs.5,500.00 PKR</span>
+        </div>
+      </div>
+  </div>
+
+  <!-- card-4-->
+  <div>
+    <div class="bg-[url('premium-model-4.webp')] hover:bg-[url('premium-model-afterhover-4.webp')] 
+   h-[335px] w-[215px] rounded-2xl bg-cover bg-center shadow-2xl transition-all duration-300 mx-auto"></div>
+      <div class="my-3 tracking-widest">
+        <a href="MIDNIGHT BLUE" class="hover:underline ">MIDNIGHT BLUE</a><br>
+        <div class="mt-3">
+          <span>Rs.5,900.00 PKR</span>
+        </div>
+      </div>
+  </div>
+
+  <!-- card-5 -->
+  <div>
+    <div class="bg-[url('premium-model-5.webp')] hover:bg-[url('premium-model-afterhover-5.webp')] 
+    h-[335px] w-[215px] rounded-2xl bg-cover bg-center shadow-2xl transition-all duration-300 mx-auto "></div>
+      <div class="my-3 tracking-widest">
+        <a href="ROSEWOOD" class="hover:underline ">ROSEWOOD</a><br>
+        <div class="mt-3">
+          <span>Rs.5,900.00 PKR</span>
+        </div>
+      </div>
+  </div>
+
+  <!-- card-6 -->
+
+  <!-- card-7 -->
+  <div>
+    <div class="bg-[url('premium-model-7.webp')] hover:bg-[url('premium-model-afterhover-7.webp')] 
+   h-[335px] w-[215px] rounded-2xl bg-cover bg-center shadow-2xl transition-all duration-300 mx-auto"></div>
+      <div class="my-3 tracking-widest">
+        <a href="WESTERIA" class="hover:underline ">WESTERIA</a><br>
+        <div class="mt-3">
+          <span>Rs.5,500.00 PKR</span>
+        </div>
+      </div>
+  </div>
+
+  <!-- card-8 -->
+  <div>
+    <div class="bg-[url('premium-model-8.webp')] hover:bg-[url('premium-model-afterhover-8.webp')]
+     h-[335px] w-[215px] rounded-2xl bg-cover bg-center shadow-2xl transition-all duration-300 mx-autor"></div>
+      <div class="my-3 tracking-widest">
+        <a href="ICE GRAY" class="hover:underline ">ICE GRAY</a><br>
+        <div class="mt-3">
+          <span>Rs.5,500.00 PKR</span>
+        </div>
+      </div>
+  </div>
+
+  <!-- card-10 -->
+  <!-- <div>
+    <div class="bg-[url('premium-model-10.webp')] hover:bg-[url('premium-model-afterhover-10.webp')] 
+    shadow-2xl h-[350px] w-[250px] rounded-2xl bg-cover"></div>
+      <div class="my-3 tracking-widest">
+        <a href="OFFWHITE" class="hover:underline ">OFFWHITE</a><br>
+        <div class="mt-3">
+          <span>Rs.5,500.00 PKR</span>
+        </div>
+      </div>
+  </div> -->
+
+  <!-- card-11 -->
+  <!-- <div>
+    <div class="bg-[url('premium-model-12.webp')] shadow-2xl hover:bg-[url('premium-model-afterhover-12.webp')] 
+    shadow-2xl h-[350px] w-[250px] rounded-2xl bg-cover"></div>
+      <div class="my-3 tracking-widest">
+        <a href="STONE" class="hover:underline ">STONE</a><br>
+        <div class="mt-3">
+          <span>Rs.5,500.00 PKR</span>
+        </div>
+      </div>
+  </div> -->
+
+  <!-- card-12 -->
+  <!-- <div>
+    <div class="bg-[url('premium-model-11.webp')] hover:bg-[url('premium-model-afterhover-11.webp')]
+    shadow-2xl  h-[350px] w-[250px] rounded-2xl bg-cover"></div>
+      <div class="my-3 tracking-widest">
+        <a href="OLD MAHOGANY" class="hover:underline ">OLD MAHOGANY</a><br>
+        <div class="mt-3">
+          <span>Rs.5,500.00 PKR</span>
+        </div>
+      </div>
+  </div>  -->
+
+  <!-- card-13 -->
+  <div>
+    <div class="bg-[url('premium-model-100.webp')] hover:bg-[url('premium-model-afterhover-9.webp')] 
+    shadow-2xl  h-[335px] w-[215px] rounded-2xl bg-cover hover:animate-pulse"></div>
+      <div class="my-3 tracking-widest">
+        <a href="MEADOW MIST" class="hover:underline ">MEADOW MIST</a><br>
+        <div class="mt-3">
+          <span>Rs.5,500.00 PKR</span>
+        </div>
+      </div>
+  </div>
+
+  <!-- card-14 -->
+  <div>
+    <div class="bg-[url('premium-model-13.webp')] hover:bg-[url('premium-model-afterhover-13.webp')] 
+    shadow-2xl  h-[335px] w-[215px] rounded-2xl bg-cover"></div>
+      <div class="my-3 tracking-widest">
+        <a href="FROSTY BLUE" class="hover:underline ">FROSTY BLUE</a><br>
+        <div class="mt-3">
+          <span>Rs.5,500.00 PKR</span>
+        </div>
+      </div>
+  </div>
+
+  <!-- card-15 -->
+  <div>
+    <div class="bg-[url('premium-model-14.webp')] hover:bg-[url('premium-model-afterhover-14.webp')] 
+    shadow-2xl  h-[335px] 
+    w-[215px] rounded-2xl bg-cover"></div>
+      <div class="my-3 tracking-widest">
+        <a href="PEACH PIE" class="hover:underline ">PEACH PIE</a><br>
+        <div class="mt-3">
+          <span>Rs.5,500.00 PKR</span>
+        </div>
+      </div>
+  </div>
+
+  <!-- card-16 -->
+  <div> 
+    <div class="bg-[url('premium-model-15.webp')] hover:bg-[url('premium-model-afterhover-15.webp')] h-[335px] 
+    w-[215px] sound-2xl rounded-2xl bg-cover"></div>
+      <div class="my-3 tracking-widest">
+        <a href="NIGHT SKY" class="hover:underline ">NIGHT SKY</a><br>
+        <div class="mt-3">
+          <span>Rs.5,500.00 PKR</span>
+        </div>
+      </div>
+  </div>
+
+  <!-- card-17 -->
+  <!-- <div>
+    <div class="bg-[url('premium-model-16.webp')] hover:bg-[url('premium-model-afterhover-16.webp')] 
+    sound-2xl h-[350px] w-[250px] rounded-2xl bg-cover"></div>
+      <div class="my-3 tracking-widest">
+        <a href="GREY DAY" class="hover:underline ">GREY DAY</a><br>
+        <div class="mt-3">
+          <span>Rs.5,500.00 PKR</span>
+        </div>
+      </div>
+  </div> -->
+
+  <!-- card-18 -->
+  <!-- <div>
+    <div class="bg-[url('premium-model-17.webp')] hover:bg-[url('premium-model-afterhover-17.webp')] 
+    sound-2xl h-[350px] w-[250px] rounded-2xl bg-cover"></div>
+      <div class="my-3 tracking-widest">
+        <a href="KINDA PINK" class="hover:underline ">KINDA PINK</a><br>
+        <div class="mt-3">
+          <span>Rs.5,500.00 PKR</span>
+        </div>
+      </div>
+  </div> -->
+
+
+
+</div>
+
+<footer>
+    <div class="text-center font-serif my-[90px] ">
+      <div>
+        <p class="text-4xl ">V.I.P</p><br>
+        <p class="text-gray-500 ">Get the latest on restocks and new arrivals here.</p><br>
+    
+        <form class="w-full max-w-sm mx-auto">
+  <div class="relative">
+    <!-- Email input (required) -->
+    <input type="email" placeholder="Email" required
+      class="w-full h-12 pl-4 pr-10 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-400" />
+
+    <!-- Right arrow as submit button -->
+    <button type="submit"
+      class="absolute inset-y-0 right-3 flex items-center text-gray-600 text-xl">
+      →
+    </button>
+  </div>
+</form>
+    </div>
+    </div>
+
+    <div class=" flex align-middle justify-center  ">
+      <img src="yana-second-logo.webp" class="w-[400px] h-[220px]" >
+    </div>
+
+    <div >
+      <p class=" mt-[30px] eading-loose text-xl font-serif font-bold text-center">SUPPORT</p><br>
+      <div class=" leading-loose font-serif text-gray-500 flex justify-center align-middle text-center flex-col" >
+        <a href="./About-Us.html" class="hover:underline">About us</a>
+        <a href="Contact Us" class="hover:underline">Contact Us</a>
+        <a href="./size-guide.html" class="hover:underline">Size Guide</a>
+        <a href="Privacy Policy" class="hover:underline">Privacy Policy</a>
+        <a href="./return-policy.html" class="hover:underline">Returns Policy</a>
+        <a href="Shipping Policy" class="hover:underline">Shipping Policy</a>
+        <a href="Terms of service" class="hover:underline">Terms of service</a>
+        <a href="./CARE-POLICY.HTML" class="hover:underline">Care Policy</a>
+      </div>
+</div>
+
+<div class="mt-10 border-t border-gray-200 pt-8">
+  <div class="flex flex-col items-center space-y-6">
+    
+    <!-- Social Media Icons -->
+    <div class="flex space-x-6 hover:animate-pulse">
+      <a href="https://www.instagram.com/" target="_blank" class="text-gray-600 hover:text-pink-600 text-2xl">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://www.tiktok.com/" target="_blank" class="text-gray-600 hover:text-black text-2xl">
+        <i class="fab fa-tiktok"></i>
+      </a>
+    </div>
+
+    <!-- Country / Region Dropdown -->
+    <div>
+      <select class="border border-gray-300 rounded-md px-3 py-2 text-sm ">
+        <option selected>Pakistan | PKR Rs</option>
+        <option>India | INR ₹</option>
+        <option>USA | USD $</option>
+      </select>
+    </div>
+
+    <!-- Payment Methods -->
+    <div class="flex flex-wrap justify-center gap-3">
+      <img src="amex-logo.png" class="h-10 " alt="Amex">
+      <img src="apple-logo.png" class="h-10" alt="Apple Pay">
+      <img src="visa-logo.png" class="h-10" alt="Visa">
+      <img src="master-card(red-orange).png" class="h-10" alt="Mastercard">
+      <img src="paypol-logo.png" class="h-10" alt="PayPal">
+      <img src="discover-logo.png" class="h-10" alt="discover">
+      <img src="google-pay-logo.jpeg" class="h-10" alt="google pay">
+      <img src="ideal-logo.png" class="h-10" alt="ideal">
+      <!-- Add more payment icons as needed -->
+    </div>
+
+    <!-- Footer Bottom -->
+    <p class="text-xs text-gray-500">© 2025, YANA Powered by Shopify</p>
+  </div>
+  </div>
+</footer>
+
+
+
+
+
+
+<script>
+    // Currency Data
+    const currencyRates = {
+        'PKR': 1, 'USD': 0.0036, 'EUR': 0.0033, 'GBP': 0.0028, 'INR': 0.30, 'AED': 0.013,
+        'SAR': 0.013, 'CAD': 0.0048, 'AUD': 0.0054, 'JPY': 0.53, 'CNY': 0.026,
+        'TRY': 0.11, 'NGN': 5.50, 'AFN': 0.25, 'ALL': 0.33, 'DZD': 0.48, 'AOA': 3.00,
+        'ARS': 4.50, 'AMD': 1.40, 'AZN': 0.006, 'BHD': 0.0013, 'BDT': 0.39, 'BBD': 0.007,
+        'BYN': 0.011, 'BZD': 0.007, 'XOF': 2.15, 'BTN': 0.30, 'BOB': 0.025, 'BAM': 0.006,
+        'BWP': 0.048, 'BRL': 0.018, 'BND': 0.0048, 'BGN': 0.0065, 'BIF': 10.2, 'KHR': 14.7,
+        'XAF': 2.15, 'CVE': 0.37, 'CLP': 3.3, 'COP': 14.0, 'KMF': 1.6, 'CRC': 1.8,
+        'HRK': 0.025, 'CUP': 0.086, 'CZK': 0.08, 'DKK': 0.025, 'DJF': 0.64, 'DOP': 0.20,
+        'EGP': 0.17, 'ETB': 0.40, 'FJD': 0.008, 'GMD': 0.24, 'GEL': 0.0097, 'GHS': 0.045,
+        'GTQ': 0.028, 'GNF': 30.0, 'GYD': 0.75, 'HTG': 0.47, 'HNL': 0.088, 'HKD': 0.028,
+        'HUF': 1.3, 'ISK': 0.49, 'IDR': 55.0, 'IRR': 150.0, 'IQD': 4.7, 'ILS': 0.013,
+        'JMD': 0.55, 'JOD': 0.0025, 'KZT': 1.6, 'KES': 0.46, 'KWD': 0.0011, 'KGS': 0.32,
+        'LAK': 75.0, 'LBP': 320.0, 'LSL': 0.066, 'LRD': 0.68, 'LYD': 0.017, 'MOP': 0.029,
+        'MKD': 0.20, 'MGA': 16.0, 'MWK': 6.0, 'MYR': 0.017, 'MVR': 0.055, 'MRU': 0.14,
+        'MUR': 0.16, 'MXN': 0.06, 'MDL': 0.063, 'MNT': 12.0, 'MAD': 0.036, 'MZN': 0.23,
+        'MMK': 7.5, 'NAD': 0.066, 'NPR': 0.48, 'NIO': 0.13, 'NOK': 0.038, 'OMR': 0.0014,
+        'PAB': 0.0036, 'PGK': 0.013, 'PYG': 26.0, 'PEN': 0.013, 'PHP': 0.20, 'PLN': 0.014,
+        'QAR': 0.013, 'RON': 0.016, 'RUB': 0.33, 'RWF': 4.5, 'WST': 0.0097, 'STD': 80.0,
+        'RSD': 0.39, 'SCR': 0.048, 'SLL': 75.0, 'SGD': 0.0048, 'SOS': 2.0, 'ZAR': 0.066,
+        'KRW': 4.8, 'SSP': 4.5, 'LKR': 1.1, 'SDG': 2.1, 'SRD': 0.13, 'SZL': 0.066,
+        'SEK': 0.038, 'CHF': 0.0032, 'SYP': 45.0, 'TWD': 0.11, 'TJS': 0.039, 'TZS': 9.0,
+        'THB': 0.13, 'TOP': 0.0084, 'TTD': 0.024, 'TND': 0.011, 'TMT': 0.012, 'UGX': 13.5,
+        'UAH': 0.14, 'UYU': 0.14, 'UZS': 45.0, 'VUV': 0.43, 'VEF': 0.13, 'VND': 88.0,
+        'YER': 0.90, 'ZMW': 0.09, 'ZWL': 1.15
+    };
+
+    const currencySymbols = {
+        'PKR': 'Rs', 'USD': '$', 'EUR': '€', 'GBP': '£', 'INR': '₹', 'AED': 'AED',
+        'SAR': 'SAR', 'CAD': 'C$', 'AUD': 'A$', 'JPY': '¥', 'CNY': '¥', 'TRY': '₺',
+        'NGN': '₦', 'AFN': '؋', 'ALL': 'L', 'DZD': 'د.ج', 'AOA': 'Kz', 'ARS': '$',
+        'AMD': '֏', 'AZN': '₼', 'BHD': '.د.ب', 'BDT': '৳', 'BBD': '$', 'BYN': 'Br',
+        'BZD': 'BZ$', 'XOF': 'CFA', 'BTN': 'Nu.', 'BOB': 'Bs.', 'BAM': 'KM', 'BWP': 'P',
+        'BRL': 'R$', 'BND': '$', 'BGN': 'лв', 'BIF': 'FBu', 'KHR': 'ឣ', 'XAF': 'FCFA',
+        'CVE': '$', 'CLP': '$', 'COP': '$', 'KMF': 'CF', 'CRC': '₡', 'HRK': 'kn',
+        'CUP': '₱', 'CZK': 'Kč', 'DKK': 'kr', 'DJF': 'Fdj', 'DOP': 'RD$', 'EGP': '£',
+        'ETB': 'Br', 'FJD': '$', 'GMD': 'D', 'GEL': '₾', 'GHS': 'GH₵', 'GTQ': 'Q',
+        'GNF': 'FG', 'GYD': '$', 'HTG': 'G', 'HNL': 'L', 'HKD': '$', 'HUF': 'Ft',
+        'ISK': 'kr', 'IDR': 'Rp', 'IRR': '﷼', 'IQD': 'ع.d', 'ILS': '₪', 'JMD': 'J$',
+        'JOD': 'JD', 'KZT': 'лв', 'KES': 'KSh', 'KWD': 'KD', 'KGS': 'с', 'LAK': '₭',
+        'LBP': '£', 'LSL': 'L', 'LRD': '$', 'LYD': 'LD', 'MOP': 'MOP$', 'MKD': 'ден',
+        'MGA': 'Ar', 'MWK': 'MK', 'MYR': 'RM', 'MVR': 'Rf', 'MRU': 'UM', 'MUR': '₨',
+        'MXN': '$', 'MDL': 'L', 'MNT': '₮', 'MAD': 'MAD', 'MZN': 'MT', 'MMK': 'K',
+        'NAD': '$', 'NPR': '₨', 'NIO': 'C$', 'NOK': 'kr', 'OMR': 'OMR', 'PAB': 'B/.',
+        'PGK': 'K', 'PYG': '₲', 'PEN': 'S/', 'PHP': '₱', 'PLN': 'zł', 'QAR': 'QR',
+        'RON': 'lei', 'RUB': '₽', 'RWF': 'FRw', 'WST': 'T', 'STD': 'Db', 'RSD': 'дин.',
+        'SCR': '₨', 'SLL': 'Le', 'SGD': '$', 'SOS': 'Sh', 'ZAR': 'R', 'KRW': '₩',
+        'SSP': '£', 'LKR': 'Rs', 'SDG': '£', 'SRD': '$', 'SZL': 'L', 'SEK': 'kr',
+        'CHF': 'CHF', 'SYP': '£', 'TWD': 'NT$', 'TJS': 'SM', 'TZS': 'TSh', 'THB': '฿',
+        'TOP': 'T$', 'TTD': 'TT$', 'TND': 'د.ت', 'TMT': 'm', 'UGX': 'USh', 'UAH': '₴',
+        'UYU': '$U', 'UZS': 'лв', 'VUV': 'VT', 'VEF': 'Bs', 'VND': '₫', 'YER': '﷼',
+        'ZMW': 'ZK', 'ZWL': '$'
+    };
+
+    let currentCurrency = 'PKR';
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Find currency list
+        const currencyList = document.getElementById('currency-list');
+        if (currencyList) {
+             const items = currencyList.querySelectorAll('label');
+             items.forEach(item => {
+                item.addEventListener('click', function() {
+                    const currencySpan = this.querySelector('span:last-child');
+                    const countrySpan = this.querySelector('span:first-child');
+                    
+                    if (currencySpan) {
+                        const fullText = currencySpan.innerText.trim();
+                        let code = fullText.split(' ')[0];
+                        if (code === 'PKR') code = 'PKR'; 
+
+                        currentCurrency = code;
+                        
+                        // Update main dropdown label
+                        const selectedLabel = document.getElementById('selected-country');
+                        if (selectedLabel && countrySpan) {
+                            selectedLabel.innerText = `${countrySpan.innerText} | ${fullText}`;
+                        }
+
+                        // Close the dropdown
+                        const toggleCheckbox = document.getElementById('toggle');
+                        if (toggleCheckbox) toggleCheckbox.checked = false;
+
+                        // Call renderProducts if it exists (for products pages)
+                        if (typeof applyFiltersAndSort === 'function') {
+                            applyFiltersAndSort();
+                        } else if (typeof loadProducts === 'function') {
+                             // For index.html which might not have applyFiltersAndSort but has loadProducts
+                             // But loadProducts fetches again. simpler to reload or just update if we can.
+                             // Implementing a simple re-render for index.html would be ideal.
+                             loadProducts(); 
+                        }
+                    }
+                });
+             });
+        }
+    });
+</script>
+</body>
+</html>

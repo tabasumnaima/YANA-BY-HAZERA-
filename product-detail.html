@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - YANA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        #img1:checked~.main-image .image1,
+        #img2:checked~.main-image .image2,
+        #img3:checked~.main-image .image3 {
+            display: block;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-800 font-serif">
+
+    <!-- Navbar Container (Simplified for template) -->
+    <!-- Header -->
+    <header class="top-0 bg-white z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto flex items-center justify-between h-20 px-4 md:px-8">
+            <div class="flex-1 flex justify-start items-center">
+                <label for="menu-toggle" class="cursor-pointer text-gray-700 hover:text-black transition-colors p-2">
+                    <i class="fa-solid fa-bars text-xl peer-checked/menu:hidden"></i>
+                    <i class="fas fa-times text-2xl hidden peer-checked/menu:block"></i>
+                </label>
+            </div>
+
+            <div class="flex-none absolute left-1/2 transform -translate-x-1/2">
+                <img src="YANA-LOGO.avif" class="w-46 h-10">
+            </div>
+            <!-- dropdown -->
+            <div class="relative">
+                <input type="checkbox" id="toggle" class="peer hidden" />
+
+                <label for="toggle"
+                    class="flex items-center justify-between w-50 px-8 py-5 bg-white cursor-pointer select-none hover:border-gray-400 transition-all shadow-sm">
+                    <span id="selected-country" class="text-gray-800 font-1.6 hover:underline">Pakistan | PKR Rs</span>
+
+                    <!-- Pure CSS Arrow  -->
+                    <span class="w-2 h-2 border-b-2 border-r-2 border-gray-500 rotate-45
+               transition-transform peer-checked:rotate-[225deg]">
+                    </span>
+                </label>
+
+                <div
+                    class="absolute right-0 mt-3 w-80 bg-white rounded-3xl shadow-2xl overflow-hidden opacity-0 invisible peer-checked:opacity-100 peer-checked:visible transition-all duration-300 z-50">
+                    <div id="currency-list" class="max-h-96 overflow-y-auto py-3">
+
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Afghanistan</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">AFN</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Albania</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">ALL</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Algeria</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">DZD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Andorra</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Angola</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">AOA</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Antigua
+                                and Barbuda</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">XCD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Argentina</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">ARS</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Armenia</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">AMD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Australia</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">AUD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Austria</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Azerbaijan</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">AZN</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Bahamas</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">BSD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Bahrain</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">BHD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Bangladesh</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">BDT</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Barbados</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">BBD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Belarus</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">BYN</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Belgium</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Belize</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">BZD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Benin</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">XOF</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Bhutan</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">BTN</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Bolivia</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">BOB</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Bosnia
+                                and Herzegovina</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">BAM</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Botswana</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">BWP</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Brazil</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">BRL</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Brunei</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">BND</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Bulgaria</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">BGN</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Burkina
+                                Faso</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">XOF</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Burundi</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">BIF</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Cambodia</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">KHR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Cameroon</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">XAF</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Canada</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">CAD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Cape
+                                Verde</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">CVE</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Chile</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">CLP</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>China</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">CNY</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Colombia</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">COP</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Costa
+                                Rica</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">CRC</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Croatia</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Cuba</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">CUP</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Cyprus</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Czech
+                                Republic</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">CZK</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Denmark</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">DKK</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Djibouti</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">DJF</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Dominica</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">XCD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Dominican
+                                Republic</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">DOP</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Egypt</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EGP</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Estonia</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Finland</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>France</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Gabon</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">XAF</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Gambia</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">GMD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Georgia</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">GEL</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Germany</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Ghana</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">GHS</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Greece</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Grenada</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">XCD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Guatemala</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">GTQ</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Haiti</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">HTG</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Honduras</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">HNL</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Hungary</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">HUF</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Iceland</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">ISK</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>India</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">INR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Indonesia</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">IDR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Iran</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">IRR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Iraq</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">IQD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Ireland</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Israel</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">ILS</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Italy</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Jamaica</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">JMD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Japan</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">JPY</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Jordan</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">JOD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Kazakhstan</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">KZT</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Kenya</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">KES</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Kuwait</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">KWD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Latvia</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Lebanon</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">LBP</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Lithuania</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Luxembourg</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Malaysia</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">MYR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Maldives</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">MVR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Malta</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Mauritius</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">MUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Mexico</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">MXN</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Morocco</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">MAD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Nepal</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">NPR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Netherlands</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>New
+                                Zealand</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">NZD</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Nigeria</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">NGN</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Norway</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">NOK</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Oman</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">OMR</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-800 font-medium hover:bg-gray-100 cursor-pointer group"><span>Pakistan</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">PKR
+                                Rs</span></label>
+                        <label
+                            class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Panama</span><span
+                                class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">PAB</span></label>
+                        <label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Philippines</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">PHP</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Poland</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">PLN</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Portugal</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Qatar</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">QAR</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Romania</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">RON</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Russia</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">RUB</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Saudi
+                                    Arabia</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">SAR</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Singapore</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">SGD</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>South
+                                    Africa</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">ZAR</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>South
+                                    Korea</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">KRW</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Spain</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">EUR</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Sri
+                                    Lanka</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">LKR</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Sweden</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">SEK</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Switzerland</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">CHF</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Taiwan</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">TWD</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Thailand</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">THB</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Turkey</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">TRY</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Ukraine</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">UAH</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>United
+                                    Arab Emirates</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">AED</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>United
+                                    Kingdom</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">GBP</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>United
+                                    States</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">USD</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Uruguay</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">UYU</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Vietnam</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">VND</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Yemen</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">YER</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Zambia</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">ZMW</span></label>
+                            <label
+                                class="flex justify-between items-center px-8 py-3 text-gray-700 hover:bg-gray-100 cursor-pointer group"><span>Zimbabwe</span><span
+                                    class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition">ZWL</span></label>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <label for="search-toggle" class="cursor-pointer hover:text-black transition-colors p-2">
+                <i class="fa-solid fa-magnifying-glass text-lg"></i>
+            </label>
+
+            <a href="sign-in.html" class="hover:text-black transition-colors p-2 hidden sm:block">
+                <i class="fa-solid fa-user text-lg"></i>
+            </a>
+
+            <a href="admin-login.html" class="hover:text-black transition-colors p-2 text-sm font-medium">
+                ADMIN
+            </a>
+
+            <a href="cart.html" class="cursor-pointer hover:text-black transition-colors p-2 relative">
+                <i class="fa-solid fa-bag-shopping text-lg"></i>
+                <span id="cart-count"
+                    class="hidden absolute -top-1 -right-1 bg-black text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+            </a>
+        </div>
+        </div>
+    </header>
+
+
+
+
+
+    <div id="loading" class="text-center py-20 text-xl">Loading Product...</div>
+
+    <div id="product-content" class="hidden max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-2 gap-20">
+
+        <!-- LEFT SIDE (Image Gallery) -->
+        <div class="relative">
+            <div class="aspect-[3/4] w-full rounded-lg overflow-hidden main-image shadow">
+                <img id="mainImage" src="" alt="Main" class="w-full h-full object-cover">
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE (Details) -->
+        <div>
+            <h1 id="productName" class="text-3xl font-semibold tracking-tight mb-2"></h1>
+            <p id="productPrice" class="text-lg text-gray-700 mb-1"></p>
+            <p class="text-sm text-gray-500 mb-5">Taxes included. <span class="underline cursor-pointer">Shipping</span>
+                calculated at checkout.</p>
+
+            <!-- Size Buttons -->
+            <p class="font-semibold mb-2">Size</p>
+            <div class="flex gap-3 mb-4">
+                <button
+                    class="px-5 py-2 rounded-full border border-gray-400 hover:bg-black hover:text-white transition">Classic</button>
+                <button
+                    class="px-5 py-2 rounded-full border border-gray-400 hover:bg-black hover:text-white transition">Mini</button>
+            </div>
+
+            <!-- In Stock -->
+            <p class="text-green-600 font-medium mb-4 flex items-center gap-2">
+                <span class="w-2 h-2 bg-green-500 rounded-full"></span> In Stock
+            </p>
+
+            <!-- Buttons -->
+            <button onclick="addToCart()"
+                class="w-full bg-black text-white py-3 rounded-md mb-3 hover:bg-gray-900 transition">Add to
+                cart</button>
+            <button class="w-full bg-[#5C3BFF] text-white py-3 rounded-md mb-2 hover:bg-[#472ed4] transition">Buy with
+                Shop</button>
+
+            <!-- Description -->
+            <p id="productDescription" class="text-gray-500 mb-5 text- leading-relaxed tracking-wide text-sm "></p>
+            <P class="text-gray-500 text-sm mb-5 text-sm">*INCLUDING HIJAB AND UNDERCAP</P>
+
+            <!-- Details Accordions -->
+            <details class="mb-3 border-t border-gray-200 pt-3" open>
+                <summary class="cursor-pointer font-medium">Material</summary>
+                <p id="productMaterial" class="text-gray-500 mt-2 font-serif text-sm px-2"></p>
+            </details>
+
+            <details class="mb-3 border-t border-gray-200 pt-3">
+                <summary class="cursor-pointer font-medium">Care Instructions</summary>
+                <p id="productCare" class="text-gray-500 mt-2 font-serif text-sm px-2"></p>
+            </details>
+        </div>
+    </div>
+
+    <!-- Related Products Placeholder -->
+    <div class="max-w-7xl mx-auto px-8 mt-20 mb-20">
+        <h2 class="text-3xl mb-8 font-serif">Other you might like..</h2>
+        <div id="relatedGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+            <!-- Related items populated by JS -->
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+        let currentProduct = null;
+
+        async function init() {
+            if (!productId) {
+                document.getElementById('loading').innerText = 'Product Not Found';
+                return;
+            }
+
+            try {
+                // Fetch Product Details
+                const res = await fetch(`http://localhost:5000/api/products/${productId}`);
+                if (!res.ok) throw new Error('Product not found');
+                currentProduct = await res.json();
+
+                // Render Content
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('product-content').classList.remove('hidden');
+
+                document.getElementById('mainImage').src = currentProduct.image;
+                document.getElementById('productName').innerText = currentProduct.productName;
+                document.getElementById('productPrice').innerText = `Rs. ${currentProduct.price.toLocaleString()} PKR`;
+                document.getElementById('productDescription').innerText = currentProduct.description || 'No description available.';
+                document.getElementById('productMaterial').innerText = currentProduct.material || 'Premium modal with single stitch edge.\nUndercap: Jersey cotton';
+                document.getElementById('productCare').innerText = currentProduct.careInstructions || 'We recommend dry cleaning. Alternatively, hand wash in cold water.';
+
+                // Fetch Related items (Just getting top 5 for now)
+                fetchRelated();
+            } catch (err) {
+                document.getElementById('loading').innerText = 'Error loading product.';
+                console.error(err);
+            }
+        }
+
+        async function fetchRelated() {
+            try {
+                const res = await fetch('http://localhost:5000/api/products');
+                const products = await res.json();
+                const container = document.getElementById('relatedGrid');
+
+                products.slice(0, 5).forEach(prod => {
+                    if (prod._id === currentProduct._id) return; // Skip current
+                    const div = document.createElement('div');
+                    div.innerHTML = `
+                        <div onclick="location.href='product-detail.html?id=${prod._id}'" class="cursor-pointer group">
+                             <div class="h-64 w-full rounded-2xl bg-cover bg-center shadow-lg transition-transform duration-300 group-hover:-translate-y-1" 
+                                  style="background-image: url('${prod.image}')"></div>
+                             <div class="my-3 tracking-widest text-center">
+                                <h3 class="font-medium hover:underline">${prod.productName}</h3>
+                                <p class="text-sm text-gray-500 mt-1">Rs. ${prod.price.toLocaleString()}</p>
+                             </div>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            } catch (err) { console.error(err); }
+        }
+
+        async function addToCart() {
+            if (!currentProduct) {
+                alert('Product not loaded');
+                return;
+            }
+
+            // Get user from localStorage
+            const userStr = localStorage.getItem('user');
+            if (!userStr) {
+                alert('Please sign in to add items to cart');
+                window.location.href = 'sign-in.html';
+                return;
+            }
+
+            const user = JSON.parse(userStr);
+            const userId = user._id || user.id;
+
+            // Get selected size (default to 'Classic' if none selected)
+            const selectedSize = document.querySelector('.px-5.py-2.bg-black')?.innerText || 'Classic';
+
+            try {
+                // Add to backend
+                const response = await fetch('http://localhost:5000/api/cart/add', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        userId: userId,
+                        productId: currentProduct._id,
+                        size: selectedSize,
+                        quantity: 1
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to add to cart');
+                }
+
+                // Also update localStorage for cart count
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                cart.push({
+                    ...currentProduct,
+                    size: selectedSize,
+                    quantity: 1
+                });
+                localStorage.setItem('cart', JSON.stringify(cart));
+
+                // Update cart count badge
+                updateCartCount();
+
+                alert('Added to cart!');
+            } catch (error) {
+                console.error('Error adding to cart:', error);
+                alert('Error adding to cart. Please ensure you are logged in and the backend is running.');
+            }
+        }
+
+        // Function to update cart count badge
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const badge = document.getElementById('cart-count');
+            if (badge) {
+                badge.innerText = cart.length;
+                badge.classList.remove('hidden');
+            }
+        }
+
+        // Update cart count on page load
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+
+        init();
+    </script>
+
+    <script>
+        // Currency Data
+        const currencyRates = {
+            'PKR': 1, 'USD': 0.0036, 'EUR': 0.0033, 'GBP': 0.0028, 'INR': 0.30, 'AED': 0.013,
+            'SAR': 0.013, 'CAD': 0.0048, 'AUD': 0.0054, 'JPY': 0.53, 'CNY': 0.026,
+            'TRY': 0.11, 'NGN': 5.50, 'AFN': 0.25, 'ALL': 0.33, 'DZD': 0.48, 'AOA': 3.00,
+            'ARS': 4.50, 'AMD': 1.40, 'AZN': 0.006, 'BHD': 0.0013, 'BDT': 0.39, 'BBD': 0.007,
+            'BYN': 0.011, 'BZD': 0.007, 'XOF': 2.15, 'BTN': 0.30, 'BOB': 0.025, 'BAM': 0.006,
+            'BWP': 0.048, 'BRL': 0.018, 'BND': 0.0048, 'BGN': 0.0065, 'BIF': 10.2, 'KHR': 14.7,
+            'XAF': 2.15, 'CVE': 0.37, 'CLP': 3.3, 'COP': 14.0, 'KMF': 1.6, 'CRC': 1.8,
+            'HRK': 0.025, 'CUP': 0.086, 'CZK': 0.08, 'DKK': 0.025, 'DJF': 0.64, 'DOP': 0.20,
+            'EGP': 0.17, 'ETB': 0.40, 'FJD': 0.008, 'GMD': 0.24, 'GEL': 0.0097, 'GHS': 0.045,
+            'GTQ': 0.028, 'GNF': 30.0, 'GYD': 0.75, 'HTG': 0.47, 'HNL': 0.088, 'HKD': 0.028,
+            'HUF': 1.3, 'ISK': 0.49, 'IDR': 55.0, 'IRR': 150.0, 'IQD': 4.7, 'ILS': 0.013,
+            'JMD': 0.55, 'JOD': 0.0025, 'KZT': 1.6, 'KES': 0.46, 'KWD': 0.0011, 'KGS': 0.32,
+            'LAK': 75.0, 'LBP': 320.0, 'LSL': 0.066, 'LRD': 0.68, 'LYD': 0.017, 'MOP': 0.029,
+            'MKD': 0.20, 'MGA': 16.0, 'MWK': 6.0, 'MYR': 0.017, 'MVR': 0.055, 'MRU': 0.14,
+            'MUR': 0.16, 'MXN': 0.06, 'MDL': 0.063, 'MNT': 12.0, 'MAD': 0.036, 'MZN': 0.23,
+            'MMK': 7.5, 'NAD': 0.066, 'NPR': 0.48, 'NIO': 0.13, 'NOK': 0.038, 'OMR': 0.0014,
+            'PAB': 0.0036, 'PGK': 0.013, 'PYG': 26.0, 'PEN': 0.013, 'PHP': 0.20, 'PLN': 0.014,
+            'QAR': 0.013, 'RON': 0.016, 'RUB': 0.33, 'RWF': 4.5, 'WST': 0.0097, 'STD': 80.0,
+            'RSD': 0.39, 'SCR': 0.048, 'SLL': 75.0, 'SGD': 0.0048, 'SOS': 2.0, 'ZAR': 0.066,
+            'KRW': 4.8, 'SSP': 4.5, 'LKR': 1.1, 'SDG': 2.1, 'SRD': 0.13, 'SZL': 0.066,
+            'SEK': 0.038, 'CHF': 0.0032, 'SYP': 45.0, 'TWD': 0.11, 'TJS': 0.039, 'TZS': 9.0,
+            'THB': 0.13, 'TOP': 0.0084, 'TTD': 0.024, 'TND': 0.011, 'TMT': 0.012, 'UGX': 13.5,
+            'UAH': 0.14, 'UYU': 0.14, 'UZS': 45.0, 'VUV': 0.43, 'VEF': 0.13, 'VND': 88.0,
+            'YER': 0.90, 'ZMW': 0.09, 'ZWL': 1.15
+        };
+
+        const currencySymbols = {
+            'PKR': 'Rs', 'USD': '$', 'EUR': '€', 'GBP': '£', 'INR': '₹', 'AED': 'AED',
+            'SAR': 'SAR', 'CAD': 'C$', 'AUD': 'A$', 'JPY': '¥', 'CNY': '¥', 'TRY': '₺',
+            'NGN': '₦', 'AFN': '؋', 'ALL': 'L', 'DZD': 'د.ج', 'AOA': 'Kz', 'ARS': '$',
+            'AMD': '֏', 'AZN': '₼', 'BHD': '.د.ب', 'BDT': '৳', 'BBD': '$', 'BYN': 'Br',
+            'BZD': 'BZ$', 'XOF': 'CFA', 'BTN': 'Nu.', 'BOB': 'Bs.', 'BAM': 'KM', 'BWP': 'P',
+            'BRL': 'R$', 'BND': '$', 'BGN': 'лв', 'BIF': 'FBu', 'KHR': 'ឣ', 'XAF': 'FCFA',
+            'CVE': '$', 'CLP': '$', 'COP': '$', 'KMF': 'CF', 'CRC': '₡', 'HRK': 'kn',
+            'CUP': '₱', 'CZK': 'Kč', 'DKK': 'kr', 'DJF': 'Fdj', 'DOP': 'RD$', 'EGP': '£',
+            'ETB': 'Br', 'FJD': '$', 'GMD': 'D', 'GEL': '₾', 'GHS': 'GH₵', 'GTQ': 'Q',
+            'GNF': 'FG', 'GYD': '$', 'HTG': 'G', 'HNL': 'L', 'HKD': '$', 'HUF': 'Ft',
+            'ISK': 'kr', 'IDR': 'Rp', 'IRR': '﷼', 'IQD': 'ع.d', 'ILS': '₪', 'JMD': 'J$',
+            'JOD': 'JD', 'KZT': 'лв', 'KES': 'KSh', 'KWD': 'KD', 'KGS': 'с', 'LAK': '₭',
+            'LBP': '£', 'LSL': 'L', 'LRD': '$', 'LYD': 'LD', 'MOP': 'MOP$', 'MKD': 'ден',
+            'MGA': 'Ar', 'MWK': 'MK', 'MYR': 'RM', 'MVR': 'Rf', 'MRU': 'UM', 'MUR': '₨',
+            'MXN': '$', 'MDL': 'L', 'MNT': '₮', 'MAD': 'MAD', 'MZN': 'MT', 'MMK': 'K',
+            'NAD': '$', 'NPR': '₨', 'NIO': 'C$', 'NOK': 'kr', 'OMR': 'OMR', 'PAB': 'B/.',
+            'PGK': 'K', 'PYG': '₲', 'PEN': 'S/', 'PHP': '₱', 'PLN': 'zł', 'QAR': 'QR',
+            'RON': 'lei', 'RUB': '₽', 'RWF': 'FRw', 'WST': 'T', 'STD': 'Db', 'RSD': 'дин.',
+            'SCR': '₨', 'SLL': 'Le', 'SGD': '$', 'SOS': 'Sh', 'ZAR': 'R', 'KRW': '₩',
+            'SSP': '£', 'LKR': 'Rs', 'SDG': '£', 'SRD': '$', 'SZL': 'L', 'SEK': 'kr',
+            'CHF': 'CHF', 'SYP': '£', 'TWD': 'NT$', 'TJS': 'SM', 'TZS': 'TSh', 'THB': '฿',
+            'TOP': 'T$', 'TTD': 'TT$', 'TND': 'د.ت', 'TMT': 'm', 'UGX': 'USh', 'UAH': '₴',
+            'UYU': '$U', 'UZS': 'лв', 'VUV': 'VT', 'VEF': 'Bs', 'VND': '₫', 'YER': '﷼',
+            'ZMW': 'ZK', 'ZWL': '$'
+        };
+
+        let currentCurrency = 'PKR';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Find currency list
+            const currencyList = document.getElementById('currency-list');
+            if (currencyList) {
+                const items = currencyList.querySelectorAll('label');
+                items.forEach(item => {
+                    item.addEventListener('click', function () {
+                        const currencySpan = this.querySelector('span:last-child');
+                        const countrySpan = this.querySelector('span:first-child');
+
+                        if (currencySpan) {
+                            const fullText = currencySpan.innerText.trim();
+                            let code = fullText.split(' ')[0];
+                            if (code === 'PKR') code = 'PKR';
+
+                            currentCurrency = code;
+
+                            // Update main dropdown label
+                            const selectedLabel = document.getElementById('selected-country');
+                            if (selectedLabel && countrySpan) {
+                                selectedLabel.innerText = `${countrySpan.innerText} | ${fullText}`;
+                            }
+
+                            // Close the dropdown
+                            const toggleCheckbox = document.getElementById('toggle');
+                            if (toggleCheckbox) toggleCheckbox.checked = false;
+
+                            // Call renderProducts if it exists (for products pages)
+                            if (typeof applyFiltersAndSort === 'function') {
+                                applyFiltersAndSort();
+                            } else if (typeof loadProducts === 'function') {
+                                // For index.html which might not have applyFiltersAndSort but has loadProducts
+                                // But loadProducts fetches again. simpler to reload or just update if we can.
+                                // Implementing a simple re-render for index.html would be ideal.
+                                loadProducts();
+                            }
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
